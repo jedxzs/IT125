@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+    <head>Login System</head>
+<body>
+
+    <h2>Login System</h2>
+
+    <label>Username:</label>
+    <input type="text" id="username">
+    <br><br>
+
+    <label>Password:</label>
+    <input type="text" id="password">
+    <br><br>
+
+    <p id="message"></p>
+    <p id="attempts">Attempts left:3</p>
+
+    <button onclick="login()" id="loginButton">Login</button>
+    <script>
+    
+
+        let correctUsername = "jed";
+        let correctPassword = "12345";
+        let attempts = 3;
+
+        function login() {
+
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            let message = document.getElementById("message");
+            let attemptDisplay = document.getElementById("attempts");
+            let button = document.getElementById("loginButton");
+
+            if (username === correctUsername &&
+                password === correctPassword) {
+
+                message.innerHTML = "Login successful!";
+                message.style.color = "green";
+                button.disabled = true;
+
+            } else {
+
+                attempts--;
+
+                message.innerHTML = "Invalid credentials!";
+                message.style.color = "red";
+
+                attemptDisplay.innerHTML =
+                    "Attempts left: " + attempts;
+
+                if (attempts === 0) {
+                    message.innerHTML = "Account locked!";
+                    button.disabled = true;
+                }
+            }
+        }
+    
+    </script>
+    
+    
+
+</body>
+</html>
